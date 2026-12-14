@@ -117,7 +117,7 @@ class App(OnlineMixin):
             self.buttons = [Button(label, (300, 300 + k * 64), action, size=(330, 50), seed=k + 1)
                             for k, (label, action) in enumerate(items)]
         elif scene == "levels":
-            self.buttons = self.player_buttons(200, "levels")
+            self.buttons = []                      # vs computer is always one-on-one
             for k, (level, label, about) in enumerate(LEVELS):
                 row = self.data["record"][level]
                 if any(row.values()):
@@ -146,7 +146,7 @@ class App(OnlineMixin):
         old = self.match
         if old and old.chan:
             old.chan.close()
-        self.match = Match(mode, level, players or self.players)
+        self.match = Match(mode, level, 2 if mode == "cpu" else players or self.players)   # vs computer: one-on-one
         self.paused, self.confirm_leave = False, False
         if mode == "online":
             self.pause_buttons = [Button("resume", (300, 350), self.resume, seed=41),
@@ -412,9 +412,8 @@ class App(OnlineMixin):
             self.blit_text("for up to four", 26, (300, 236), PENCIL)
             self.blit_text(self._record_line(), 20, (300, 704), PENCIL)
         elif scene == "levels":
-            self.blit_text("pick your rivals", 52, (300, 110), kind="title")
-            words = ("one computer snake" if self.players == 2 else f"{self.players - 1} computer snakes")
-            self.blit_text(words, 24, (300, 252), PENCIL)
+            self.blit_text("pick your rival", 52, (300, 110), kind="title")
+            self.blit_text("one computer snake", 24, (300, 252), PENCIL)
         elif scene == "settings":
             self.blit_text("settings", 60, (300, 130), kind="title")
             best = self.data["best_streak"]

@@ -17,7 +17,7 @@ def test_new_game_places_each_snake_apart_and_serialises():
         assert sorted(st["snakes"]) == [str(k) for k in range(1, players + 1)]
         cells = [tuple(c) for s in st["snakes"].values() for c in s["body"]]
         assert len(cells) == len(set(cells)) == players * logic.START_LEN
-        assert len(st["food"]) == players
+        assert len(st["food"]) == 1             # one food on the board, however many snakes
         assert json.loads(json.dumps(st)) == st
 
 
@@ -102,3 +102,24 @@ def test_computer_snakes_stay_alive_on_an_open_board():
         alive = [s for s in st["snakes"].values() if s["alive"]]
         assert alive, level
         assert max(len(s["body"]) for s in st["snakes"].values()) > logic.START_LEN
+
+
+def test_there_is_only_ever_one_food():
+    st = logic.new_game(4, random.Random(3))
+    rng = random.Random(4)
+    for _ in range(400):
+        for seat, s in st["snakes"].items():
+            if s["alive"]:
+                logic.turn(st, seat, logic.bot_dir(st, seat, "hard", rng))
+        logic.step(st, rng)
+        assert len(st["food"]) <= 1
+        if not any(s["alive"] for s in st["snakes"].values()):
+            break
+
+
+def test_the_board_leaves_room_to_move():
+    st = logic.new_game(4, random.Random(1))
+    assert st["size"] >= 30
+    heads = [s["body"][0] for s in st["snakes"].values()]
+    for x, y in heads:                    # every snake starts well clear of the walls
+        assert 6 <= x < st["size"] - 6 and 6 <= y < st["size"] - 6

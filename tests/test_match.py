@@ -17,7 +17,7 @@ def app(tmp_path, monkeypatch):
     return game.App()
 
 
-@pytest.mark.parametrize("players", [2, 3, 4])
+@pytest.mark.parametrize("players", [2])        # vs computer is one-on-one
 def test_a_round_ends_with_a_result_and_is_recorded(app, players):
     app.players = players
     app.start("cpu", "medium")
@@ -61,3 +61,11 @@ def test_time_up_ends_the_round(app):
     for _ in range(10):
         app.update(1 / 30)
     assert m.phase == "over"
+
+
+def test_vs_computer_is_always_two_players(app):
+    app.players = 4                      # the count picked for online play
+    app.go("levels")
+    assert not any("players" in b.label or "snakes" in b.label for b in app.buttons)
+    app.start("cpu", "easy")
+    assert app.match.players == 2

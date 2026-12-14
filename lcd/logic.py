@@ -8,14 +8,14 @@ import random
 from collections import deque
 
 LEVELS = ("easy", "medium", "hard")
-SIZE = 24                 # cells a side
+SIZE = 30                 # cells a side: room for four snakes to keep going
 START_LEN = 3
 GROW = 2                  # cells gained per food
 TICK = 0.125              # seconds per step
 ONLINE_TICK = 0.16       # a little slower online: turns from other devices take a moment to arrive
 TIME_LIMIT = 120          # seconds; then the longest snake still alive wins
 DIRS = ([1, 0], [-1, 0], [0, 1], [0, -1])
-STARTS = [([5, 5], [1, 0]), ([18, 18], [-1, 0]), ([18, 5], [0, 1]), ([5, 18], [0, -1])]
+STARTS = [([7, 7], [1, 0]), ([22, 22], [-1, 0]), ([22, 7], [0, 1]), ([7, 22], [0, -1])]
 PATTERNS = ("solid", "hollow", "striped", "dotted")   # in seat order
 
 
@@ -26,8 +26,7 @@ def new_game(players, rng=random):
         body = [[hx - dx * i, hy - dy * i] for i in range(START_LEN)]
         snakes[str(k + 1)] = {"body": body, "dir": [dx, dy], "next": [dx, dy], "alive": True, "grow": 0}
     state = {"size": SIZE, "snakes": snakes, "food": [], "tick": 0}
-    for _ in range(players):
-        add_food(state, rng)
+    add_food(state, rng)                  # one food at a time, however many snakes
     return state
 
 

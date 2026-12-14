@@ -7,7 +7,7 @@ from . import look
 from .look import ACCENT, H, INK as PEN, PAPER, PENCIL, W
 
 WEB = sys.platform == "emscripten"
-BOARD = pg.Rect(60, 166, 24 * look.CELL, 24 * look.CELL)
+BOARD = pg.Rect(60, 166, 30 * look.CELL, 30 * look.CELL)
 
 OK_KEYS = (pg.K_RETURN, pg.K_KP_ENTER, pg.K_SPACE)
 ARROWS = {pg.K_LEFT: [-1, 0], pg.K_RIGHT: [1, 0], pg.K_UP: [0, -1], pg.K_DOWN: [0, 1],

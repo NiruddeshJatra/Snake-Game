@@ -16,7 +16,7 @@ ACCENT = (20, 26, 14)                 # what is chosen: the darkest
 RED = (122, 34, 30)                   # only for warnings
 GRID = (160, 186, 116)
 BACKDROP = (18, 22, 28)               # the phone around the screen when the window is a different shape
-CELL = 20                             # one board square
+CELL = 16                             # one board square
 
 
 def mix(a, b, f):
